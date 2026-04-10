@@ -384,7 +384,7 @@ bool Spline1dConstraint::AddPointThirdDerivativeConstraint(const double x,
 bool Spline1dConstraint::AddPointThirdDerivativeConstraintInRange(
     const double x, const double dddfx, const double range) {
   return AddConstraintInRange(
-      std::bind(&Spline1dConstraint::AddSecondDerivativeBoundary, this, _1, _2,
+      std::bind(&Spline1dConstraint::AddThirdDerivativeBoundary, this, _1, _2,
                 _3),
       x, dddfx, range);
 }

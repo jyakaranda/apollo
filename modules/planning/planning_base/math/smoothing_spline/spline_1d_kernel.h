@@ -67,7 +67,7 @@ class Spline1dKernel {
                                     const double weight);
 
   // distance offset (for speed optimizer, given time optimize the distance can
-  // go)
+  // go) 不理解
   void AddDistanceOffset(const double weight);
 
  private:

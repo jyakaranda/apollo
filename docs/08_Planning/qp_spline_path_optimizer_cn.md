@@ -18,25 +18,25 @@ _**Tip**: 为了更好的展示本文档中的等式，我们建议使用者使�
 
 每个样条段 ***i*** 都有沿着参考线的累加距离$d_i$。每段的路径默认用5介多项式表示。
 
-```
+
 $$
 l = f_i(s)
   = a_{i0} + a_{i1} \cdot s + a_{i2} \cdot s^2 + a_{i3} \cdot s^3 + a_{i4} \cdot s^4 + a_{i5} \cdot s^5        (0 \leq s \leq d_{i})
 $$
-```
+
 
 ### 1.4  定义每个样条段优化目标函数
 
-```
+
 $$
 cost = \sum_{i=1}^{n} \Big( w_1 \cdot \int\limits_{0}^{d_i} (f_i')^2(s) ds + w_2 \cdot \int\limits_{0}^{d_i} (f_i'')^2(s) ds + w_3 \cdot \int\limits_{0}^{d_i} (f_i^{\prime\prime\prime})^2(s) ds \Big)
 $$
-```
+
 
 ### 1.5  将开销（cost）函数转换为QP公式
 
 QP公式:
-```
+
 $$
 \begin{aligned}
 minimize  & \frac{1}{2}  \cdot x^T \cdot H \cdot x  + f^T \cdot x \\
@@ -45,30 +45,30 @@ s.t. \qquad & LB \leq x \leq UB \\
       & Ax \geq b
 \end{aligned}
 $$
-```
+
 下面是将开销（cost）函数转换为QP公式的例子：
-```
+
 $$
 f_i(s) ＝
 \begin{vmatrix} 1 & s & s^2 & s^3 & s^4 & s^5 \end{vmatrix}
 \cdot
 \begin{vmatrix} a_{i0} \\ a_{i1} \\ a_{i2} \\ a_{i3} \\ a_{i4} \\ a_{i5} \end{vmatrix}   
 $$
-```
+
 
 且
-```
+
 $$
 f_i'(s) =
 \begin{vmatrix} 0 & 1 & 2s & 3s^2 & 4s^3 & 5s^4 \end{vmatrix}
 \cdot
 \begin{vmatrix} a_{i0} \\ a_{i1} \\ a_{i2} \\ a_{i3} \\ a_{i4} \\ a_{i5} \end{vmatrix}   
 $$
-```
+
 
 
 且
-```
+
 $$
 f_i'(s)^2 =
 \begin{vmatrix} a_{i0} & a_{i1} & a_{i2} & a_{i3} & a_{i4} & a_{i5}  \end{vmatrix} 
@@ -79,9 +79,9 @@ f_i'(s)^2 =
 \cdot 
 \begin{vmatrix} a_{i0} \\ a_{i1} \\ a_{i2} \\ a_{i3} \\ a_{i4} \\ a_{i5}  \end{vmatrix}
 $$
-```
+
 然后得到，
-```
+
 $$
 \int\limits_{0}^{d_i} f_i'(s)^2 ds ＝
 \int\limits_{0}^{d_i}
@@ -93,11 +93,11 @@ $$
 \cdot 
 \begin{vmatrix} a_{i0} \\ a_{i1} \\ a_{i2} \\ a_{i3} \\ a_{i4} \\ a_{i5}  \end{vmatrix} ds
 $$
-```
+
 
 
 从聚合函数中提取出常量得到，
-```
+
 $$
 \int\limits_{0}^{d_i} f'(s)^2 ds ＝
 \begin{vmatrix} a_{i0} & a_{i1} & a_{i2} & a_{i3} & a_{i4} & a_{i5} \end{vmatrix} 
@@ -123,11 +123,11 @@ $$
 \cdot 
 \begin{vmatrix} a_{i0} \\ a_{i1} \\ a_{i2} \\ a_{i3} \\ a_{i4} \\ a_{i5} \end{vmatrix}
 $$
-```
+
 
 最后得到，
 
-```
+
 $$
 \int\limits_{0}^{d_i} 
 f'_i(s)^2 ds =\begin{vmatrix} a_{i0} & a_{i1} & a_{i2} & a_{i3} & a_{i4} & a_{i5} \end{vmatrix} 
@@ -142,7 +142,7 @@ f'_i(s)^2 ds =\begin{vmatrix} a_{i0} & a_{i1} & a_{i2} & a_{i3} & a_{i4} & a_{i5
 \cdot 
 \begin{vmatrix} a_{i0} \\ a_{i1} \\ a_{i2} \\ a_{i3} \\ a_{i4} \\ a_{i5} \end{vmatrix}
 $$
-```
+
 
 请注意我们最后得到一个6介的矩阵来表示5介样条插值的衍生开销。
 应用同样的推理方法可以得到2介，3介样条插值的衍生开销。
@@ -155,40 +155,40 @@ $$
 
 将上述约束转换为QP约束等式，使用等式：
 
-```
+
 $$
 A_{eq}x = b_{eq}
 $$
-```
+
 
 下面是转换的具体步骤：
 
-```
+
 $$
 f_i(s_0) = 
 \begin{vmatrix} 1 & s_0 & s_0^2 & s_0^3 & s_0^4&s_0^5 \end{vmatrix} 
 \cdot 
 \begin{vmatrix}  a_{i0} \\ a_{i1} \\ a_{i2} \\ a_{i3} \\ a_{i4} \\ a_{i5}\end{vmatrix} = l_0
 $$
-```
+
 且
-```
+
 $$
 f'_i(s_0) = 
 \begin{vmatrix} 0& 1 & 2s_0 & 3s_0^2 & 4s_0^3 &5 s_0^4 \end{vmatrix} 
 \cdot 
 \begin{vmatrix}  a_{i0} \\ a_{i1} \\ a_{i2} \\ a_{i3} \\ a_{i4} \\ a_{i5} \end{vmatrix} = l'_0
 $$
-```
+
 且 
-```
+
 $$
 f''_i(s_0) = 
 \begin{vmatrix} 0&0& 2 & 3\times2s_0 & 4\times3s_0^2 & 5\times4s_0^3  \end{vmatrix} 
 \cdot 
 \begin{vmatrix}  a_{i0} \\ a_{i1} \\ a_{i2} \\ a_{i3} \\ a_{i4} \\ a_{i5} \end{vmatrix} = l''_0
 $$
-```
+
 其中，i是包含$s_0$的样条段的索引值。
 
 ### 2.2  终点约束
@@ -197,7 +197,7 @@ $$
 
 将起始点和终点组合在一起，得出约束等式为：
 
-```
+
 $$
 \begin{vmatrix} 
  1 & s_0 & s_0^2 & s_0^3 & s_0^4&s_0^5 \\
@@ -219,19 +219,19 @@ $$
  l''_e\\
  \end{vmatrix}
 $$
-```
+
 
 ### 2.3  平滑节点约束
 
 该约束的目的是使样条的节点更加平滑。假设两个段$seg_k$ 和$seg_{k+1}$互相连接，且$seg_k$的累计值s为$s_k$。计算约束的等式为：
 
-```
+
 $$
 f_k(s_k) = f_{k+1} (s_0)
 $$
-```
+
 下面是计算的具体步骤：
-```
+
 $$
 \begin{vmatrix} 
  1 & s_k & s_k^2 & s_k^3 & s_k^4&s_k^5 \\
@@ -249,9 +249,9 @@ $$
  a_{k+1,0} \\ a_{k+1,1} \\ a_{k+1,2} \\ a_{k+1,3} \\ a_{k+1,4} \\ a_{k+1,5} 
  \end{vmatrix}
 $$
-```
+
 然后
-```
+
 $$
 \begin{vmatrix} 
  1 & s_k & s_k^2 & s_k^3 & s_k^4&s_k^5 &  -1 & -s_{0} & -s_{0}^2 & -s_{0}^3 & -s_{0}^4&-s_{0}^5\\
@@ -262,11 +262,11 @@ $$
  \end{vmatrix} 
  = 0
 $$
-```
+
 将$s_0$ = 0代入等式。
 
 同样地，可以为下述等式计算约束等式：
-```
+
 $$
 f'_k(s_k) = f'_{k+1} (s_0)
 \\
@@ -274,21 +274,21 @@ f''_k(s_k) = f''_{k+1} (s_0)
 \\
 f'''_k(s_k) = f'''_{k+1} (s_0)
 $$
-```
+
 
 ### 2.4  点采样边界约束
 
 在路径上均匀的取样**m**个点，检查这些点上的障碍物边界。将这些约束转换为QP约束不等式，使用不等式：
 
-```
+
 $$
 Ax \geq b
 $$
-```
+
 
 首先基于道路宽度和周围的障碍物找到点 $(s_j, l_j)$的下边界$l_{lb,j}$，且$j\in[0, m]$。计算约束的不等式为：
 
-```
+
 $$
 \begin{vmatrix} 
  1 & s_0 & s_0^2 & s_0^3 & s_0^4&s_0^5 \\
@@ -304,11 +304,11 @@ $$
  l_{lb,m}\\
  \end{vmatrix}
 $$
-```
+
 
 
 同样地，对上边界$l_{ub,j}$，计算约束的不等式为：
-```
+
 $$
 \begin{vmatrix} 
  -1 & -s_0 & -s_0^2 & -s_0^3 & -s_0^4&-s_0^5 \\
@@ -327,5 +327,5 @@ $$
  l_{ub,m}\\
  \end{vmatrix}
 $$
-```
+
 
